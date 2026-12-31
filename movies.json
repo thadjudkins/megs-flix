@@ -1,0 +1,65 @@
+{
+  "list" : "81e6da7044eb9712",
+  "movies" : [
+    {
+      "minutes" : 98,
+      "poster" : "posters/9da4395b8d9c6ed1.jpg",
+      "rating" : 5,
+      "review" : "Brooke Shields and Carry Elwes + castle + Scotland = the perfect recipe for a great Christmas movie! The acting was great, the scenery was fantastic, the story was cute and heartfelt. The cheese was full on, but in a pleasant way. I enjoyed this on.",
+      "title" : "A Castle for Christmas",
+      "watches" : [
+        {
+          "date" : "2026-12-30",
+          "service" : "Netflix"
+        },
+        {
+          "date" : "2026-12-30",
+          "service" : "Netflix"
+        }
+      ],
+      "year" : 2021
+    },
+    {
+      "minutes" : 98,
+      "poster" : "posters/c34f5abd2a3883e5.jpg",
+      "rating" : 5,
+      "review" : "This is my favorite Christmas movie of 2026. Not your typical cheesy romance, a sweet story of friendship and pushing yourself out of your comfort zone. A few sad moments but overall very heartwarming and a lovely story.",
+      "title" : "Merry Christmas Aubrey Flint",
+      "watches" : [
+        {
+          "date" : "2026-12-30",
+          "service" : "Prime Video"
+        }
+      ],
+      "year" : 2026
+    },
+    {
+      "minutes" : 90,
+      "poster" : "posters/6e80565e9f86b065.jpg",
+      "rating" : 3,
+      "review" : "Two families spend their holidays in Hawaii every year; their two kids fall in love as teenagers, then lose touch. When they are reunited as adults, romance blossoms. \n\nNot. Lot of comedy, the main character was long-suffering. Acting was reasonable and overall a sweet message.",
+      "title" : "Same Time, Next Christmas",
+      "watches" : [
+        {
+          "date" : "2026-12-31",
+          "service" : "Netflix"
+        }
+      ],
+      "year" : 2019
+    },
+    {
+      "minutes" : 85,
+      "poster" : "posters/be161780d7ecf770.jpg",
+      "rating" : 3,
+      "review" : "Two people can’t get any sleep unless they are next to each other, but one of them is engaged to another person! There is some funny situational irony, I enjoyed it.",
+      "title" : "No Sleep 'Til Christmas",
+      "watches" : [
+        {
+          "date" : "2026-12-31",
+          "service" : "Netflix"
+        }
+      ],
+      "year" : 2018
+    }
+  ]
+}

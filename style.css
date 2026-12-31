@@ -1,0 +1,69 @@
+@font-face { font-family: "Grand Hotel"; src: url(fonts/GrandHotel-Regular.ttf); font-display: swap; }
+@font-face { font-family: "Josefin Sans"; src: url(fonts/JosefinSans.ttf); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(fonts/Caveat.ttf); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "League Gothic"; src: url(fonts/LeagueGothic.ttf); font-display: swap; }
+
+/* The same colors as Theme.swift in the app. */
+:root {
+  --peach: #fcdacb; --sky: #fea9aa; --paper: #fffaf3; --pine: #1c4a33; --soft-pine: #4b6a59;
+  --berry: #c4281b; --empty-star: #e6d3c6; --rule: #dcc6b6; --paper-edge: #e3bfae;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+/* One look, day and night, like the app: "only" stops browsers from darkening it themselves. */
+html { color-scheme: only light; background: var(--peach); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font: 1.0625rem/1.4 "Josefin Sans", sans-serif; color: var(--pine); min-height: 100vh; display: flex; flex-direction: column; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; border-radius: 4px; }
+
+/* The painted street. The words sit on the blank marquee, placed as shares of each painting. */
+header { --title: 10.7vw; position: relative; overflow: hidden; background: var(--sky); height: calc(16px + var(--title) * 1.15 + 48.7vw); }
+h1 { position: relative; z-index: 1; font: 400 var(--title)/1.15 "Grand Hotel", cursive; padding: 14px max(20px, env(safe-area-inset-left)) 0; white-space: nowrap; }
+.scene { position: absolute; inset: auto 0 0; container-type: inline-size; aspect-ratio: 3 / 2; mask-image: linear-gradient(transparent, #000 20%); -webkit-mask-image: linear-gradient(transparent, #000 20%); }
+.scene img { display: block; width: 100%; height: 100%; }
+.scene span { position: absolute; left: 71.81%; top: 63.96%; width: 23.24%; height: 6.45%; display: grid; place-items: center; font: 4.39cqw/1 "League Gothic", sans-serif; letter-spacing: .22cqw; white-space: nowrap; }
+
+main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 16px 40px; flex: 1; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+#count { font-weight: 600; padding-top: 3px; }
+fieldset { display: flex; border: 0; padding: 3px; background: var(--paper); border-radius: 8px; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+fieldset label { position: relative; cursor: pointer; }
+fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+fieldset span { display: grid; place-items: center; min-width: 72px; min-height: 44px; padding: 3px 14px 0; border-radius: 6px; font-weight: 700; }
+fieldset input:checked + span { background: var(--pine); color: var(--paper); }
+fieldset input:focus-visible + span { outline: 3px solid var(--berry); outline-offset: 2px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 14px; }
+.card { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; padding: 8px; background: var(--paper); border-radius: 4px; box-shadow: 0 2px var(--paper-edge); }
+.side { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.poster { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: var(--sky); }
+.poster.blank { padding: 25%; fill: var(--pine); }
+.words { padding: 9px 6px 4px 0; }
+.stamp { float: right; width: 54px; margin: 0 2px 6px 10px; transform: rotate(2deg); }
+.postmark { width: 62px; margin-top: auto; transform: rotate(-10deg); }
+h3 { font-size: 1.1875rem; line-height: 1.12; font-weight: 700; overflow-wrap: break-word; }
+.facts { margin-top: 5px; font-size: 1rem; color: var(--soft-pine); }
+.stars { display: block; width: 104px; height: 19px; margin-top: 5px; }
+.review { margin-top: 9px; font: 600 1.375rem/1.08 "Caveat", cursive; white-space: pre-line; overflow-wrap: break-word; }
+.review.short { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; clear: right; }
+.more { min-height: 44px; padding: 3px 0 0; border: 0; background: none; font: 600 1rem "Josefin Sans", sans-serif; color: var(--berry); cursor: pointer; }
+.again { margin-top: 9px; font-size: .9375rem; color: var(--soft-pine); }
+
+.note { padding: 28px 20px; text-align: center; background: var(--paper); border-radius: 4px; box-shadow: 0 2px var(--paper-edge); }
+h2 { font: 400 2.375rem/1.2 "Grand Hotel", cursive; color: var(--berry); margin: 30px 4px 10px; }
+.posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 14px; padding: 0; list-style: none; }
+.posters li { padding: 6px 6px 9px; background: var(--paper); border-radius: 4px; box-shadow: 0 2px var(--paper-edge); font-weight: 600; line-height: 1.15; font-size: .9375rem; }
+.posters .poster { margin-bottom: 9px; }
+
+footer { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px 36px; font-size: .9375rem; color: var(--soft-pine); }
+footer a { display: inline-block; padding: 8px 0; }
+footer p { max-width: 60ch; }
+
+@media (min-width: 600px) {
+  header { --title: min(62px, 5.8vw); height: calc(16px + var(--title) * 1.25 + 18.4vw); }
+  h1 { padding-inline: max(24px, calc((100vw - 1200px) / 2 + 16px)); }
+  .scene { aspect-ratio: 3 / 1; }
+  .scene span { left: 82.78%; top: 66.16%; width: 13.44%; height: 7.18%; font-size: 2.44cqw; letter-spacing: .128cqw; }
+  .posters { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}
