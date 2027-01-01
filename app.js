@@ -45,6 +45,11 @@ function stars(rating) {
   return drawing;
 }
 
+// The app sends both in its own words, so new ones need no change here.
+const verdict = (movie) => movie.verdict ? make("p", { class: "verdict" }, movie.verdict) : null;
+// The invisible space lets "Heartfelt/Inspirational" wrap after the slash on a narrow poster.
+const categories = (movie) => movie.categories?.length ? make("p", { class: "categories" }, movie.categories.join(", ").replaceAll("/", "/\u200b")) : null;
+
 function stamp(service) {
   const width = 54, height = 63.7, across = 7, down = 9;
   const drawing = make("svg", { class: "stamp", viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": `Watched on ${service}` },
@@ -101,6 +106,7 @@ function card(movie) {
       make("h3", {}, movie.title),
       facts ? make("p", { class: "facts" }, facts) : null,
       movie.rating != null ? stars(movie.rating) : null,
+      verdict(movie), categories(movie),
       ...(movie.review ? review(movie.review) : []),
       earlier.length ? make("p", { class: "again" }, `Also watched ${earlier.map((watch) => longDate(watch.date)).join("; ")}`) : null));
 }
@@ -132,7 +138,7 @@ async function start() {
   $("count").textContent = watched.length === 1 ? "1 movie watched" : `${watched.length} movies watched`;
   $("controls").hidden = watched.length < 2;
   $("controls").addEventListener("change", (event) => draw(event.target.value));
-  $("to-watch").replaceChildren(...waiting.map((movie) => make("li", {}, poster(movie), movie.title)));
+  $("to-watch").replaceChildren(...waiting.map((movie) => make("li", {}, poster(movie), movie.title, verdict(movie), categories(movie))));
   $("next").hidden = !waiting.length;
 }
 
