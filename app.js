@@ -6,6 +6,7 @@ const SERVICE_COLORS = {
 };
 const TREE = "M12 3 16.5 9H14L18.5 15H13V20H11V15H5.5L10 9H7.5Z";
 const STAR = "M10 1.2 12.7 6.9 19 7.7 14.4 12 15.6 18.2 10 15.2 4.4 18.2 5.6 12 1 7.7 7.3 6.9Z";
+const HALF_STAR = "M10 1.2V15.2L4.4 18.2 5.6 12 1 7.7 7.3 6.9Z";
 
 const $ = (id) => document.getElementById(id);
 
@@ -37,7 +38,9 @@ function poster(movie) {
 function stars(rating) {
   const drawing = make("svg", { class: "stars", viewBox: "0 0 108 20", role: "img", "aria-label": `${rating} of 5 stars` });
   for (let i = 0; i < 5; i++) {
-    drawing.append(make("path", { d: STAR, transform: `translate(${i * 22} 0)`, fill: i < rating ? "var(--berry)" : "var(--empty-star)" }));
+    const transform = `translate(${i * 22} 0)`;
+    drawing.append(make("path", { d: STAR, transform, fill: rating >= i + 1 ? "var(--berry)" : "var(--empty-star)" }));
+    if (rating === i + 0.5) drawing.append(make("path", { d: HALF_STAR, transform, fill: "var(--berry)" }));
   }
   return drawing;
 }
